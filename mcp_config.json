@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "context": {
+      "serverUrl": "https://mcp.context.dev/mcp?profile=full&auth=required",
+      "headers": {
+        "Authorization": "Bearer ${CONTEXT_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "CONTEXT_API_KEY",
+          "title": "Context.dev API key",
+          "description": "Use a private key with permissions for the tools you need. Saved browser profiles require API-key access.",
+          "link": "https://context.dev/dashboard"
+        }
+      ]
+    }
+  }
+}

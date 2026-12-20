@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "context-dev",
+  "displayName": "Context.dev",
+  "version": "1.0.0",
+  "description": "Search the live web, check documentation, extract structured data from pages and find company logos and colors.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find the latest stable Node.js release and its support dates. Cite the official sources.",
+    "Compare the free plans on vercel.com/pricing and netlify.com/pricing in a table with source links.",
+    "Get Linear’s logo and brand colors from linear.app and turn the colors into CSS variables."
+  ],
+  "author": {"name": "Context.dev", "email": "hello@context.dev", "url": "https://context.dev"},
+  "homepage": "https://context.dev",
+  "repository": "https://github.com/context-dot-dev/context-antigravity",
+  "license": "MIT",
+  "keywords": ["context.dev", "mcp", "web search", "web scraping", "data extraction", "brand assets"]
+}
