@@ -1,6 +1,4 @@
-<img src="assets/logo.svg" alt="Context.dev" width="56">
-
-# Context.dev for Antigravity
+# [![Context.dev for Antigravity](docs/assets/context-dev-antigravity.png)](https://context.dev)
 
 Search the web, read pages, extract structured data and monitor changes from Google Antigravity. The plugin connects directly to the hosted [Context.dev MCP server](https://docs.context.dev/install-mcp). It includes six skills, one routing rule and three starter prompts.
 
