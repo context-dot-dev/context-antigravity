@@ -70,6 +70,13 @@ The installation tests use temporary profiles to verify API-key and OAuth setup 
 node scripts/catalog.mjs ../mcp
 ```
 
-The catalog test uses an in-memory server and a local fixture credential. For an authenticated smoke test, check the tool list in Antigravity and ask for the title of https://example.org/ with `scrape`. Expect “Example Domain”. If tools are missing, check the selected profile, key permissions and sign-in, then start a fresh session.
+The catalog test uses an in-memory server with temporary API-key and OAuth credentials. It checks tool names, write restrictions, saved-profile access and Gemini schema compatibility across the four configurations.
+
+| Authentication | Full | Read-only |
+| --- | ---: | ---: |
+| Private API key | 18 | 13 |
+| OAuth | 17 | 12 |
+
+For an authenticated smoke test, check the tool list in Antigravity and ask for the title of https://example.org/ with `scrape`. Expect “Example Domain”. If tools are missing, check the selected profile, key permissions and sign-in, then start a fresh session.
 
 [MIT license](LICENSE)
