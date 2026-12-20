@@ -6,13 +6,15 @@ Search the web, read pages, extract structured data and monitor changes from Goo
 
 ## Install
 
-With [GitHub CLI](https://cli.github.com/) authenticated and [Antigravity CLI](https://antigravity.google/docs/plugins/) on your PATH, run
+With Node.js 22+, [GitHub CLI](https://cli.github.com/) signed in and [Antigravity CLI](https://antigravity.google/docs/plugins/) on your PATH, run
 
 ```sh
 gh repo clone context-dot-dev/context-antigravity
 cd context-antigravity
-agy plugin install .
+node scripts/install.mjs
 ```
+
+The installer validates a clean copy and runs `agy plugin install` on it. Git history, local environment files and development scripts stay out of the installed plugin. No API key is needed at install time.
 
 1. Open **Plugins → Installed → Context.dev** in the app or **/plugin → Installed** in the CLI.
 2. Enable the plugin and enter a private [Context.dev API key](https://context.dev/dashboard) in the configuration dialog. Antigravity keeps the plugin disabled until configuration is complete.
@@ -41,16 +43,15 @@ Only enter credentials in the configuration dialog. Keep secrets out of chat, re
 
 ### Use OAuth instead
 
-For browser sign-in, replace the configuration in your local copy **before installation**.
+For browser sign-in, use this command instead of the default install command. It leaves the checkout unchanged.
 
 ```sh
-cp examples/oauth.json mcp_config.json
-agy plugin install .
+node scripts/install.mjs --oauth
 ```
 
 Select **Sign in** under the installed plugin. The full OAuth connection requests read and write access. With both scopes it offers 17 tools. The server reserves `browser_profiles` and the `profile_id` option of `interact` for private API keys.
 
-For a read-only connection, append `&read_only=true` to the server URL in your chosen local configuration before installing. This removes write tools. Read requests can still consume credits.
+Add `--read-only` to either install command to exclude the five write tools. For example, `node scripts/install.mjs --oauth --read-only` requests only read access. Read requests can still consume credits.
 
 ## Validation
 
@@ -59,10 +60,11 @@ From an unmodified checkout with Node.js 22+ and Antigravity CLI, run
 ```sh
 agy plugin validate --strict .
 node scripts/check.mjs
+node --test scripts/install.test.mjs
 node scripts/check.mjs --live
 ```
 
-The live check verifies public discovery metadata and the OAuth challenge without a credential or a billable tool call. To compare the skills with the actual tool list, supply a trusted, built [Context MCP checkout](https://github.com/context-dot-dev/mcp) with dependencies installed.
+The installation tests use temporary profiles to verify API-key and OAuth setup in both full and read-only modes. They require no credentials. The live check verifies public discovery metadata and the OAuth challenge without a credential or a billable tool call. To compare the skills with the actual tool list, supply a trusted, built [Context MCP checkout](https://github.com/context-dot-dev/mcp) with dependencies installed.
 
 ```sh
 node scripts/catalog.mjs ../mcp

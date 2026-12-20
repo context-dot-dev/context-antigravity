@@ -1,7 +1,7 @@
 name: Validate Antigravity plugin
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -24,5 +24,6 @@ jobs:
           bash "$RUNNER_TEMP/agy-install.sh"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: node scripts/check.mjs
+      - run: node --test scripts/install.test.mjs
       - if: github.event_name == 'workflow_dispatch'
         run: node scripts/check.mjs --live
