@@ -1,0 +1,29 @@
+name: Validate Antigravity plugin
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh -o "$RUNNER_TEMP/agy-install.sh"
+          bash "$RUNNER_TEMP/agy-install.sh"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: node scripts/check.mjs
+      - run: node --test scripts/install.test.mjs
+      - if: github.event_name == 'workflow_dispatch'
+        run: node scripts/check.mjs --live
